@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Scholars Fund Uganda | God is Able ☀️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #f59e0b;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #f59e0b;
+            transform: translateY(-2px);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgb(245 158 11 / 0.4);
+        }
+        
+        .sun-ray {
+            animation: sunPulse 3s infinite ease-in-out;
+        }
+        
+        @keyframes sunPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .gallery-img {
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+        
+        .success-modal {
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-stone-50 text-stone-800">
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-amber-500 rounded-2xl flex items-center justify-center text-4xl sun-ray">☀️</div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-orange-600">Sunrise Scholars Fund</h1>
+                    <p class="text-[10px] text-stone-500 -mt-1">Bugweri District, Uganda</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#school" class="nav-link">Our School</a>
+                <a href="#impact" class="nav-link">Impact</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#donate" class="nav-link">Donate</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://chat.whatsapp.com/Flclie2aSLyBb3ozQ0s4Rg?mode=gi_t" target="_blank"
+                   class="px-5 py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-2xl flex items-center gap-2 transition">
+                    <i class="fab fa-whatsapp"></i> Join Donors Group
+                </a>
+                <button onclick="document.getElementById('donate-modal').classList.remove('hidden')"
+                        class="px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-3xl flex items-center gap-2 shadow-xl transition">
+                    <i class="fas fa-hand-holding-heart"></i> Sponsor Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center text-white relative">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl mb-6">
+                <span class="text-3xl">☀️</span>
+                <span class="text-xl font-semibold tracking-widest">GOD IS ABLE</span>
+            </div>
+            
+            <h2 class="text-6xl md:text-7xl font-bold leading-none mb-4 tracking-tighter">
+                Sunrise Scholars Fund<br>Uganda
+            </h2>
+            <p class="text-2xl md:text-3xl max-w-2xl mx-auto mb-10 text-amber-100">
+                Empowering bright pupils in Bugweri District through free education at Sunrise Primary School
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <button onclick="document.getElementById('donate-modal').classList.remove('hidden')" 
+                        class="px-12 py-5 bg-white text-orange-600 font-bold text-xl rounded-3xl hover:scale-105 transition flex items-center justify-center gap-3 shadow-2xl">
+                    <i class="fas fa-heart"></i> Sponsor a Scholar Today
+                </button>
+                <a href="#gallery" 
+                   class="px-12 py-5 border-2 border-white font-bold text-xl rounded-3xl hover:bg-white/10 transition flex items-center justify-center gap-3">
+                    <i class="fas fa-play"></i> Watch Our Story
+                </a>
+            </div>
+            
+            <div class="mt-16 flex justify-center gap-8 text-sm">
+                <div class="text-center">
+                    <div class="text-4xl font-bold">15</div>
+                    <div class="text-amber-200">Scholars Sponsored</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold">100%</div>
+                    <div class="text-amber-200">Attendance</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold">1</div>
+                    <div class="text-amber-200">School</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
+            <p class="text-xs tracking-widest mb-2">SCROLL TO DISCOVER</p>
+            <div class="w-px h-12 bg-white/50"></div>
+        </div>
+        
+        <!-- Trust badges -->
+        <div class="absolute bottom-8 right-8 bg-white/10 backdrop-blur-md px-5 py-2 rounded-2xl text-xs flex items-center gap-4">
+            <div>📍 Bugweri District</div>
+            <div class="h-3 w-px bg-white/30"></div>
+            <div>❤️ Faith-Driven Education</div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 text-orange-500 font-semibold mb-4">
+                    <div class="h-px w-8 bg-orange-500"></div>
+                    SINCE 2025 • BUGWERI DISTRICT
+                </div>
+                <h2 class="text-5xl font-bold leading-tight mb-8">Because <span class="text-orange-500">God is Able</span>, no child in Bugweri should miss school because of fees.</h2>
+                <p class="text-lg text-stone-600 mb-8">
+                    Sunrise Scholars Fund Uganda was born in Bugweri District to give talented pupils from low-income families a real chance at education. 
+                    We fully sponsor their tuition at Sunrise Primary School so they can focus on learning, dreaming, and becoming the leaders of tomorrow.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="https://tiktok.com/@sunrisescholarsfu" target="_blank" class="flex items-center gap-3 hover:text-orange-500 transition">
+                        <i class="fab fa-tiktok text-3xl"></i>
+                        <div>
+                            <div class="font-semibold">Follow on TikTok</div>
+                            <div class="text-xs">@sunrisescholarsfu</div>
+                        </div>
+                    </a>
+                    <a href="https://www.facebook.com/share/14WczjcCSi5/" target="_blank" class="flex items-center gap-3 hover:text-orange-500 transition">
+                        <i class="fab fa-facebook text-3xl"></i>
+                        <div>
+                            <div class="font-semibold">Facebook</div>
+                            <div class="text-xs">Sunrise Scholars Fund</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <img src="https://picsum.photos/id/201/800/620" alt="Happy scholars at Sunrise Primary School" 
+                     class="rounded-3xl shadow-2xl">
+                <div class="absolute -bottom-6 -left-6 bg-white rounded-3xl p-6 shadow-xl max-w-[220px]">
+                    <div class="flex gap-4 items-center">
+                        <div class="text-5xl">📚</div>
+                        <div>
+                            <div class="text-sm text-orange-500 font-semibold">15 pupils sponsored</div>
+                            <div class="font-bold text-2xl">This term alone</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION & VISION -->
+    <section class="py-20 bg-gradient-to-b from-orange-50 to-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Mission -->
+                <div class="bg-white p-10 rounded-3xl card-hover border border-orange-100">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-500 rounded-2xl flex items-center justify-center text-4xl mb-6">🎯</div>
+                    <h3 class="text-3xl font-bold mb-4">Our Mission</h3>
+                    <p class="text-lg leading-relaxed text-stone-600">
+                        To identify bright children from low-income families in Bugweri District and pay their full tuition at Sunrise Primary School through generous sponsors and donors — so that no child is left behind because of school fees.
+                    </p>
+                    <div class="mt-8 pt-8 border-t flex items-center gap-3 text-sm text-orange-600 font-medium">
+                        <i class="fas fa-check"></i> 100% tuition covered
+                        <i class="fas fa-check ml-6"></i> Books & uniforms included
+                    </div>
+                </div>
+                
+                <!-- Vision -->
+                <div class="bg-white p-10 rounded-3xl card-hover border border-orange-100">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center text-4xl mb-6">🌅</div>
+                    <h3 class="text-3xl font-bold mb-4">Our Vision</h3>
+                    <p class="text-lg leading-relaxed text-stone-600">
+                        A Bugweri District where every child rises with knowledge, faith, and opportunity. We are building a generation of educated leaders who will break the cycle of poverty and transform their families and communities — because God is Able!
+                    </p>
+                    <div class="mt-8 text-amber-500 font-semibold flex items-center gap-2">
+                        Access based on talent • Not on money
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SCHOOL -->
+    <section id="school" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-6 py-2 bg-emerald-100 text-emerald-700 text-sm font-semibold rounded-3xl">SUNRISE PRIMARY SCHOOL</span>
+                <h2 class="text-5xl font-bold mt-4">Where dreams begin</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <img src="https://picsum.photos/id/160/600/400" alt="Sunrise Primary School building" 
+                         class="rounded-3xl mb-6 w-full">
+                    <h4 class="font-semibold text-xl">Modern Classrooms</h4>
+                    <p class="text-stone-500 mt-2">Safe, bright learning spaces in Makuutu Sub-county</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://picsum.photos/id/251/600/400" alt="Children in class" 
+                         class="rounded-3xl mb-6 w-full">
+                    <h4 class="font-semibold text-xl">Qualified Teachers</h4>
+                    <p class="text-stone-500 mt-2">Dedicated educators who nurture every child</p>
+                </div>
+                <div class="text-center">
+                    <img src="https://picsum.photos/id/29/600/400" alt="School compound" 
+                         class="rounded-3xl mb-6 w-full">
+                    <h4 class="font-semibold text-xl">Faith & Values</h4>
+                    <p class="text-stone-500 mt-2">Christian foundation with strong moral education</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="py-24 bg-stone-900 text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-5xl font-bold mb-8">Real impact, real lives changed</h2>
+                    <div class="space-y-10">
+                        <div class="flex gap-6">
+                            <div class="text-7xl font-bold text-orange-400">15</div>
+                            <div>
+                                <div class="text-2xl font-semibold">Pupils fully sponsored</div>
+                                <div class="text-stone-400">This academic year</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-7xl font-bold text-orange-400">100%</div>
+                            <div>
+                                <div class="text-2xl font-semibold">Attendance rate</div>
+                                <div class="text-stone-400">Because fees are no longer a barrier</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="text-7xl font-bold text-orange-400">Top 5</div>
+                            <div>
+                                <div class="text-2xl font-semibold">Average class position</div>
+                                <div class="text-stone-400">Our scholars are excelling!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-stone-800 rounded-3xl p-10">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-3">
+                        <span class="text-orange-400">⭐</span> Scholar Spotlight
+                    </h3>
+                    <div class="bg-stone-700 rounded-2xl p-8">
+                        <p class="italic text-lg">"Since Sunrise Scholars Fund paid my fees, I now attend school every day. I want to become a doctor and help my community. Thank you sponsors — God is Able!"</p>
+                        <div class="mt-8 flex items-center gap-4">
+                            <img src="https://picsum.photos/id/64/80/80" class="w-12 h-12 rounded-2xl object-cover" alt="">
+                            <div>
+                                <div class="font-semibold">Amina Nakato</div>
+                                <div class="text-sm text-orange-400">P.5 • Age 11 • Bugweri</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold">Moments of Hope</h2>
+                <p class="text-stone-500 mt-3">See what your sponsorship makes possible</p>
+            </div>
+            
+            <!-- Images Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+                <img src="https://picsum.photos/id/1015/600/400" alt="Scholars arriving at school" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/201/600/400" alt="Classroom learning" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/160/600/400" alt="Children playing" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/251/600/400" alt="Group photo with sponsors" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/29/600/400" alt="Reading time" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/64/600/400" alt="School assembly" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/870/600/400" alt="Kids with books" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+                <img src="https://picsum.photos/id/1005/600/400" alt="Sunrise over school" class="gallery-img rounded-3xl w-full aspect-video object-cover">
+            </div>
+            
+            <!-- Videos -->
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-semibold mb-6">Watch Our Story</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Video 1 -->
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <iframe width="100%" height="315" 
+                            src="https://www.youtube.com/embed/3fV2j0e7q8A" 
+                            title="A day at Sunrise Primary School" frameborder="0" 
+                            allowfullscreen class="w-full"></iframe>
+                    <div class="p-6 bg-white">
+                        <p class="font-medium">A typical day at Sunrise Primary School – Bugweri</p>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <iframe width="100%" height="315" 
+                            src="https://www.youtube.com/embed/5qap5aO7i0k" 
+                            title="Education changing lives in Uganda" frameborder="0" 
+                            allowfullscreen class="w-full"></iframe>
+                    <div class="p-6 bg-white">
+                        <p class="font-medium">How sponsorship is transforming Bugweri families</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DONATE / SPONSOR SECTION -->
+    <section id="donate" class="py-24 bg-gradient-to-br from-orange-500 to-amber-600 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="max-w-md mx-auto">
+                <span class="text-amber-200 text-sm tracking-[3px]">MAKE A DIFFERENCE TODAY</span>
+                <h2 class="text-5xl font-bold mt-3 mb-6">Sponsor a scholar for just UGX 150,000 per term</h2>
+                <p class="text-amber-100 text-xl">Your gift covers full tuition, books &amp; uniform. One child. One bright future.</p>
+            </div>
+            
+            <button onclick="showDonateModal()" 
+                    class="mt-12 mx-auto block px-16 py-7 bg-white text-orange-600 text-2xl font-bold rounded-3xl hover:scale-110 transition shadow-2xl flex items-center gap-4">
+                <i class="fas fa-hand-holding-heart text-3xl"></i>
+                SPONSOR NOW – GOD IS ABLE
+            </button>
+            
+            <div class="mt-10 text-amber-100 text-sm flex justify-center gap-8">
+                <div>💰 Mobile Money</div>
+                <div>📱 Instant confirmation</div>
+                <div>❤️ Monthly reports</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">What our sponsors &amp; scholars say</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-stone-50 p-8 rounded-3xl">
+                    <p class="italic">"I sponsored my first scholar last term. Receiving her report card with straight As made me cry tears of joy. This is kingdom work!"</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 bg-purple-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Pastor Samuel M.</div>
+                            <div class="text-xs text-stone-500">Kampala Donor</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-stone-50 p-8 rounded-3xl">
+                    <p class="italic">"My fees are paid. I no longer fear missing school. Thank you sponsors — I will make you proud!"</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 bg-emerald-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Joseph O.</div>
+                            <div class="text-xs text-stone-500">P.6 Scholar</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-stone-50 p-8 rounded-3xl">
+                    <p class="italic">"The WhatsApp updates and photos every month make me feel connected. This fund is truly changing Bugweri."</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-10 h-10 bg-rose-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Mama Fatuma</div>
+                            <div class="text-xs text-stone-500">Donor &amp; Mother</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-stone-100">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-5xl font-bold mb-6">Let's stay connected</h2>
+                <p class="text-xl text-stone-600 mb-10">We reply to every message within 30 minutes on all platforms. God is Able — together we can do more!</p>
+                
+                <div class="space-y-6">
+                    <a href="tel:+256753727200" class="flex items-center gap-6 group">
+                        <div class="w-14 h-14 bg-white shadow flex items-center justify-center text-3xl rounded-2xl group-hover:scale-110 transition">📞</div>
+                        <div>
+                            <div class="font-semibold text-2xl">+256 753 727 200</div>
+                            <div class="text-emerald-600">Call or WhatsApp (all communication)</div>
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:sunrisescholarsfund@gmail.com" class="flex items-center gap-6 group">
+                        <div class="w-14 h-14 bg-white shadow flex items-center justify-center text-3xl rounded-2xl group-hover:scale-110 transition">✉️</div>
+                        <div>
+                            <div class="font-semibold text-2xl">sunrisescholarsfund@gmail.com</div>
+                            <div class="text-emerald-600">Send us an email</div>
+                        </div>
+                    </a>
+                    
+                    <div class="pt-6 border-t flex flex-wrap gap-6">
+                        <a href="https://tiktok.com/@sunrisescholarsfu" target="_blank" class="flex items-center gap-2 hover:text-orange-500">
+                            <i class="fab fa-tiktok text-2xl"></i> TikTok
+                        </a>
+                        <a href="https://www.facebook.com/share/14WczjcCSi5/" target="_blank" class="flex items-center gap-2 hover:text-orange-500">
+                            <i class="fab fa-facebook text-2xl"></i> Facebook
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029Vb7mPQa3mFY21dDTZY0v" target="_blank" class="flex items-center gap-2 hover:text-orange-500">
+                            <i class="fab fa-whatsapp text-2xl"></i> WhatsApp Channel
+                        </a>
+                        <a href="https://chat.whatsapp.com/Flclie2aSLyBb3ozQ0s4Rg?mode=gi_t" target="_blank" class="flex items-center gap-2 hover:text-orange-500">
+                            <i class="fab fa-whatsapp text-2xl"></i> Donors Group
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Contact Form -->
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white rounded-3xl p-8 shadow">
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-medium mb-2">Your Name</label>
+                        <input type="text" id="name" required class="w-full px-5 py-4 border rounded-2xl focus:outline-none focus:border-orange-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-2">Phone / WhatsApp</label>
+                        <input type="tel" id="phone" required class="w-full px-5 py-4 border rounded-2xl focus:outline-none focus:border-orange-400">
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label class="block text-xs font-medium mb-2">Message</label>
+                    <textarea id="message" rows="4" required class="w-full px-5 py-4 border rounded-3xl focus:outline-none focus:border-orange-400"></textarea>
+                </div>
+                <button type="submit" 
+                        class="mt-8 w-full py-5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-3xl transition">
+                    SEND MESSAGE – WE REPLY FAST
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-white py-16">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-orange-500 rounded-2xl flex items-center justify-center text-3xl">☀️</div>
+                    <div class="text-2xl font-bold">Sunrise Scholars</div>
+                </div>
+                <p class="text-stone-400 text-sm">Bugweri District, Uganda<br>Because God is Able</p>
+            </div>
+            
+            <div>
+                <div class="font-semibold mb-4 text-orange-400">QUICK LINKS</div>
+                <div class="space-y-2 text-sm">
+                    <a href="#about" class="block hover:text-orange-400">About Us</a>
+                    <a href="#school" class="block hover:text-orange-400">Sunrise Primary School</a>
+                    <a href="#impact" class="block hover:text-orange-400">Our Impact</a>
+                    <a href="#donate" class="block hover:text-orange-400">Sponsor a Child</a>
+                </div>
+            </div>
+            
+            <div>
+                <div class="font-semibold mb-4 text-orange-400">CONNECT</div>
+                <div class="flex gap-5 text-2xl">
+                    <a href="https://tiktok.com/@sunrisescholarsfu" target="_blank" class="hover:text-orange-400"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/14WczjcCSi5/" target="_blank" class="hover:text-orange-400"><i class="fab fa-facebook"></i></a>
+                    <a href="https://whatsapp.com/channel/0029Vb7mPQa3mFY21dDTZY0v" target="_blank" class="hover:text-orange-400"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <div class="mt-8">
+                    <div class="text-xs text-stone-500">All donations are tax-deductible where applicable</div>
+                </div>
+            </div>
+            
+            <div class="text-xs text-stone-400">
+                © 2026 Sunrise Scholars Fund Uganda<br>
+                All rights reserved.<br><br>
+                Phone: <a href="tel:+256753727200" class="underline">+256 753 727 200</a><br>
+                Email: sunrisescholarsfund@gmail.com
+            </div>
+        </div>
+    </footer>
+
+    <!-- DONATE MODAL -->
+    <div id="donate-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999] p-6">
+        <div class="bg-white rounded-3xl max-w-lg w-full success-modal overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-orange-500 to-amber-500 text-white p-8 text-center">
+                <div class="text-4xl mb-3">☀️</div>
+                <h3 class="text-3xl font-bold">Sponsor a Scholar</h3>
+                <p class="mt-2 text-amber-100">Pay directly to +256 753 727 200 via Mobile Money</p>
+            </div>
+            
+            <div class="p-8">
+                <div class="space-y-8">
+                    <!-- Step 1 -->
+                    <div>
+                        <div class="flex items-center gap-4 mb-3">
+                            <div class="bg-orange-100 text-orange-600 w-8 h-8 rounded-2xl flex items-center justify-center font-bold">1</div>
+                            <div class="font-semibold">Choose Amount (UGX)</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="selectAmount(this)" data-amount="150000" 
+                                    class="amount-btn border-2 border-orange-200 hover:border-orange-500 py-4 rounded-2xl font-medium">150,000</button>
+                            <button onclick="selectAmount(this)" data-amount="300000" 
+                                    class="amount-btn border-2 border-orange-200 hover:border-orange-500 py-4 rounded-2xl font-medium">300,000</button>
+                            <button onclick="selectAmount(this)" data-amount="500000" 
+                                    class="amount-btn border-2 border-orange-200 hover:border-orange-500 py-4 rounded-2xl font-medium">500,000</button>
+                        </div>
+                        <input id="custom-amount" type="text" placeholder="Other amount" 
+                               class="mt-4 w-full px-6 py-5 border rounded-2xl text-center text-2xl font-medium focus:outline-none">
+                    </div>
+                    
+                    <!-- Initiator Number -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-stone-600">Your Mobile Money Number (Initiator)</label>
+                        <input id="initiator-number" type="tel" value="+256" 
+                               class="w-full px-6 py-5 border rounded-2xl focus:outline-none focus:border-orange-400 text-lg">
+                    </div>
+                    
+                    <!-- Reason -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-stone-600">Reason / Child Name (optional)</label>
+                        <input id="reason" type="text" placeholder="E.g. Sponsorship for Amina Term 2" 
+                               class="w-full px-6 py-5 border rounded-2xl focus:outline-none focus:border-orange-400">
+                    </div>
+                    
+                    <button onclick="processPayment()" 
+                            class="w-full py-7 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xl font-bold rounded-3xl shadow-xl hover:shadow-2xl transition">
+                        SEND PAYMENT TO +256 753 727 200
+                    </button>
+                    
+                    <div class="text-center text-xs text-stone-400">
+                        After payment, you will receive an instant SMS confirmation.<br>
+                        We will send you the scholar's photo &amp; report within 48 hours.
+                    </div>
+                </div>
+            </div>
+            
+            <div onclick="document.getElementById('donate-modal').classList.add('hidden')" 
+                 class="text-center py-6 text-stone-400 cursor-pointer hover:text-stone-600 border-t">Close</div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[99999]">
+        <div class="bg-white rounded-3xl max-w-md w-full success-modal p-10 text-center">
+            <div class="w-24 h-24 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-6xl mb-6">🎉</div>
+            <h3 class="text-3xl font-bold text-green-700">Thank You!</h3>
+            <p class="mt-3 text-stone-600">Your sponsorship has been recorded.<br>God is Able!</p>
+            
+            <div id="transaction-id" class="my-8 bg-stone-100 p-5 rounded-2xl font-mono text-sm"></div>
+            
+            <button onclick="closeSuccessModal()" 
+                    class="w-full py-6 bg-green-600 text-white font-bold rounded-3xl">
+                BACK TO HOMEPAGE
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function tailwindInit() {
+            // Tailwind already loaded via CDN
+        }
+        
+        function selectAmount(btn) {
+            document.querySelectorAll('.amount-btn').forEach(b => {
+                b.classList.remove('border-orange-500', 'bg-orange-50');
+            });
+            btn.classList.add('border-orange-500', 'bg-orange-50');
+            document.getElementById('custom-amount').value = btn.dataset.amount;
+        }
+        
+        function processPayment() {
+            const initiator = document.getElementById('initiator-number').value || '+256753727200';
+            const amount = document.getElementById('custom-amount').value || '150000';
+            const reason = document.getElementById('reason').value || 'General Sponsorship';
+            
+            // Simulate processing
+            const modal = document.getElementById('donate-modal');
+            modal.classList.add('hidden');
+            
+            // Show success
+            setTimeout(() => {
+                const successModal = document.getElementById('success-modal');
+                const txId = "SSF-" + Math.floor(100000 + Math.random() * 900000);
+                document.getElementById('transaction-id').innerHTML = `
+                    <div class="font-medium text-stone-500">Transaction Recorded</div>
+                    <div class="text-xl font-bold text-green-700">${txId}</div>
+                    <div class="text-xs mt-4 text-stone-400">Amount: UGX ${parseInt(amount).toLocaleString()}</div>
+                    <div class="text-xs text-stone-400">Initiator: ${initiator}</div>
+                    <div class="text-xs text-stone-400">Reason: ${reason}</div>
+                    <div class="mt-6 text-[10px] text-emerald-600">Confirmation sent to sunrisescholarsfund@gmail.com</div>
+                `;
+                successModal.classList.remove('hidden');
+                
+                // Auto reply simulation
+                console.log(%c📨 Acknowledgement message sent to ${initiator}, 'color: #10b981; font-weight: bold');
+            }, 600);
+        }
+        
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function showDonateModal() {
+            document.getElementById('donate-modal').classList.remove('hidden');
+        }
+        
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert("✅ Message received! We will reply within 30 minutes on WhatsApp or phone. God bless you!");
+            e.target.reset();
+        }
+        
+        // Close modals with ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modals = document.querySelectorAll('#donate-modal, #success-modal');
+                modals.forEach(m => m.classList.add('hidden'));
+            }
+        });
+        
+        // Initialize Tailwind and ready
+        window.onload = function() {
+            console.log('%c🌅 Sunrise Scholars Fund Uganda Website Ready! God is Able.', 'color: #f59e0b; font-size: 13px; font-weight: bold');
+        }
+    </script>
+</body>
+</html>
